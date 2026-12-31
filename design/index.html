@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宠物爬塔 · UI 设计稿 v0.2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="doc-head">
+  <p class="doc-kicker">UI DESIGN DRAFT · v0.2 · 2026-12-21</p>
+  <h1>宠物爬塔<span>咸鱼风 · 卡通厚描边</span></h1>
+  <p class="doc-lede">
+    微信小游戏竖屏 375 × 812。战斗表现参考《咸鱼之王》：<b>厚描边 + 高饱和暖色 + 夸张漫画感</b>——
+    所有棋子 / 按钮 / 标签都是「贴纸」（3px 墨棕描边 + 硬阴影 + 顶部高光），标题与伤害数字一律白字墨描边。
+    颜色语义仍然只有两个：<b>我方绿 / 敌方红</b>，橙金只给「关键 / 需要决策」的东西。
+  </p>
+  <ul class="doc-meta">
+    <li>画板 10 张</li>
+    <li>规则依据 PRD v3.34</li>
+    <li>字体：Noto Sans SC 900 / Bahnschrift 700</li>
+    <li>未接引擎 · 纯静态</li>
+    <li>立绘为占位 · 需美术资源</li>
+  </ul>
+</header>
+
+<section class="section">
+  <h2>设计系统 <small>DESIGN SYSTEM</small></h2>
+  <div class="sys-grid">
+
+    <div class="sys-card">
+      <h3>色板</h3>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#35C24D"></i><b>#35C24D</b>我方绿</div>
+        <div class="swatch"><i style="background:#148A2F"></i><b>#148A2F</b>深绿 · 描边</div>
+        <div class="swatch"><i style="background:#DFFADB"></i><b>#DFFADB</b>浅绿 · 底</div>
+        <div class="swatch"><i style="background:#FF8A1F"></i><b>#FF8A1F</b>关键橙</div>
+        <div class="swatch"><i style="background:#EF4037"></i><b>#EF4037</b>敌方红</div>
+        <div class="swatch"><i style="background:#FFC531"></i><b>#FFC531</b>金 · 大奖 / 速度</div>
+        <div class="swatch"><i style="background:#3B9BFF"></i><b>#3B9BFF</b>辅助蓝</div>
+        <div class="swatch"><i style="background:#FF6FAE"></i><b>#FF6FAE</b>奶妈粉</div>
+        <div class="swatch"><i style="background:#2B1A12"></i><b>#2B1A12</b>墨棕 · 描边</div>
+        <div class="swatch"><i style="background:#6D4B36"></i><b>#6D4B36</b>次要文字</div>
+        <div class="swatch"><i style="background:#FFEEC9"></i><b>#FFEEC9</b>次级底</div>
+        <div class="swatch"><i style="background:#FFF8E6"></i><b>#FFF8E6</b>卡面</div>
+      </div>
+      <p class="demo-note">描边统一用墨棕 #2B1A12，不用纯黑——纯黑会让暖色发脏。橙金只给「关键 / 需要决策」：开战、选中、终极节点、关键回合、大奖。绿只给「我方 / 已生效」，红只给「敌方 / 危险」。</p>
+    </div>
+
+    <div class="sys-card">
+      <h3>字体</h3>
+      <div class="type-row">
+        <span class="tag">DISPLAY</span>
+        <span style="font-size:26px;font-weight:900;color:#fff;text-shadow:var(--ol)">第 7 层 胜利</span>
+      </div>
+      <div class="type-row">
+        <span class="tag">NUMERAL</span>
+        <span class="num" style="font-size:24px">312 / 208 / CD 2</span>
+      </div>
+      <div class="type-row">
+        <span class="tag">BODY</span>
+        <span style="font-size:13px;font-weight:700">速度值越小越先手，站位只影响受击。</span>
+      </div>
+      <div class="type-row">
+        <span class="tag">NOTE</span>
+        <span style="font-size:12px;color:var(--ink-2)">演出必播，不可跳过，只提供 ×1 / ×4 加速。</span>
+      </div>
+      <p class="demo-note">标题 Noto Sans SC 900 + 白字墨描边；数值 Bahnschrift 700（等宽数字，伤害 / 治疗 / CD 一眼对齐）。<b>正式包必须内嵌字体</b>：小游戏不能用系统字体做标题，建议换卡通字体（得意黑 Smiley Sans / 站酷庆科黄油体，均为 OFL 可商用）——本稿用系统字体只是为了让预览立刻可看。</p>
+    </div>
+
+    <div class="sys-card">
+      <h3>形状与层级</h3>
+      <div class="demo">
+        <span class="btn primary sm">主行动</span>
+        <span class="btn cta sm">开战</span>
+        <span class="btn sm">次要</span>
+        <span class="btn ghost sm">洗点</span>
+        <span class="btn sm" disabled>冻结</span>
+      </div>
+      <div class="demo">
+        <span class="chip ally">我方</span>
+        <span class="chip enemy">治疗</span>
+        <span class="chip warn">AOE 后排</span>
+        <span class="chip gold">关键回合</span>
+        <span class="role dps">输出</span>
+        <span class="role tank">肉盾</span>
+        <span class="role healer">奶妈</span>
+        <span class="role support">辅助</span>
+      </div>
+      <div class="demo" style="display:grid;gap:6px;width:100%">
+        <span class="bar"><i style="width:70%"></i></span>
+        <span class="bar orange"><i style="width:35%"></i></span>
+      </div>
+      <p class="demo-note">容器 = 卡面（3px 墨棕描边 + 4px 硬阴影）；棋子 / 按钮 = 贴纸（描边 + 5px 硬阴影 + 顶部 2px 高光，按下时阴影收到 2px）。圆角 22 / 18 / 14 / 10。职能色用 inset 描边，避免撑宽单位卡里的名字行。</p>
+    </div>
+
+    <div class="sys-card">
+      <h3>战斗元素规范</h3>
+      <div class="demo" style="gap:14px">
+        <span class="dmg" style="font-size:22px">-312</span>
+        <span class="dmg hurt" style="font-size:22px">-96</span>
+        <span class="dmg heal" style="font-size:22px">+208</span>
+        <span class="dmg shield" style="font-size:22px">盾 150</span>
+      </div>
+      <div class="demo" style="display:grid;gap:6px;width:100%">
+        <span class="hpbar"><i style="width:72%"></i></span>
+        <span class="hpbar enemy"><i style="width:38%"></i></span>
+      </div>
+      <div class="demo" style="gap:8px">
+        <span class="actor ally" style="width:58px"><span class="face">圣伯</span><span class="hpbar"><i style="width:100%"></i></span></span>
+        <span class="actor enemy" style="width:58px"><span class="face">纵火</span><span class="hpbar enemy"><i style="width:45%"></i></span></span>
+      </div>
+      <p class="demo-note">伤害数字四色：我方打出 = 白、敌方打出 = 红、治疗 = 绿、护盾 = 蓝，全部墨棕描边 + 略微倾斜。血条：我方绿 / 敌方红，底槽深棕。立绘框 50 × 50、3px 描边、16px 圆角、脚下椭圆投影——<b>立绘本身是占位，需美术资源</b>；8 只宠物 × 4 形态档（第 21 项未决）决定美术工作量。</p>
+    </div>
+
+    <div class="sys-card">
+      <h3>设计原则</h3>
+      <ul class="notes" style="margin-top:12px">
+        <li><b>站位 ≠ 出手顺序</b>：顺序条只显示速度值，站位只显示承伤序号，两个系统视觉上彻底分开（§4.4）。</li>
+        <li><b>过程必播、不可跳过</b>：战斗过程每场都演一遍，只有 ×1 / ×4 两档加速，没有跳过按钮；<b>但不做回放</b>——播完即弃，不能重看（§4.1 v3.31）。</li>
+        <li><b>胜利不存过程信息</b>：演出播完就结束，胜利不保留战报、不能回看（§4.6 v3.31）；失败才给战报。</li>
+        <li><b>失败给方向不给答案</b>：原因摘要只说「哪一类问题」，具体解法留给玩家试（§4.6 / §5.3）。</li>
+        <li><b>数值必须可心算</b>：所有数字等宽、右对齐、带单位，不做进度条化的模糊表达。</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="boards">
+
+  <!-- ───────── 01 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 01</p>
+      <h3>首页 · 爬塔主界面</h3>
+      <p class="board-rule">依据 §11 界面清单 <b>v3.32</b>（首页 = 爬塔主界面、底部导航四页签）、§6.0 试炼塔（免费无限挑战、失败无成本）、§4.7 敌方标签与 AOE 密度、§1.4 新手期、§7.9 徽章。</p>
+      <ul class="notes">
+        <li>当前层用<b>大号贴纸卡</b>承载，敌方标签（治疗 / 多段 / AOE 后排）在战前就可见——这是玩家「战前微调」的唯一信息源。</li>
+        <li>层数轨道同时给出<b>破墙里程碑</b>（每 10 层），让玩家知道下一次大奖在哪一层；<b>已通关层</b>行上挂「扫荡」入口（§6.1 v3.31：仅试炼塔、仅已通关层、不播战斗过程）。</li>
+        <li>「调整编队」与「挑战」同级摆放：PRD 的核心循环是<b>战前微调 → 看演出 → 结算</b>，编队不是二级入口。</li>
+        <li><b>v3.32 定案</b>：首页本体是爬塔主界面，<b>日常四入口在顶部开一条图标行</b>（红点 + 心情值条），不占主视觉。<b>v3.33 补</b>：图标<b>点击弹半屏动作层、不跳转</b>（见 BOARD 09），「我的」不再有日常页。</li>
+        <li class="warn"><b>剩余缺口（§14 第 62 项；①② 已于 v3.33 关闭）</b>：③ 首页一屏要塞下图标行 + 心情 + 当前层 + 轨道 + CTA + 页签，<b>层数轨道可视行数被压到 5 行</b>——是否需要折叠 / 滚动 / 轨道改横向待定；④ MVP 阶段「我的」收藏区（P1）是隐藏还是留空位；⑤ 无尽挑战入口（P1）在 MVP 首页是否灰置；⑥ <b>MVP 阶段「我的」只剩设置</b>——一个只有设置的页签是否值得占一个 tab 位。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="home-head">
+        <div class="avatar">我</div>
+        <div class="who">
+          <b>铲屎官 · 阿泽</b>
+          <span>试炼塔 · 第 7 层</span>
+        </div>
+        <span class="spacer" style="flex:1"></span>
+        <span class="pill">徽章 <span class="num">128</span></span>
+      </div>
+
+      <div class="daily">
+        <div class="daily-icons">
+          <span class="d-ico dot"><i>领</i><b>每日领取</b></span>
+          <span class="d-ico dot"><i>委</i><b>委托</b></span>
+          <span class="d-ico"><i>工</i><b>打工</b></span>
+          <span class="d-ico"><i>互</i><b>互动</b></span>
+        </div>
+        <div class="mood">
+          <span>心情</span>
+          <div class="bar orange"><i style="width:58%"></i></div>
+          <b>平常</b>
+        </div>
+      </div>
+
+      <div class="stage-hero">
+        <p class="kicker">TRIAL TOWER · 段一</p>
+        <p class="big">第 7 层<small>纵火</small></p>
+        <p class="sub">敌方 5 只 · 含 AOE 后排 ×1 · 治疗 ×1</p>
+        <div class="bar"><i style="width:70%"></i></div>
+        <div class="tags">
+          <span class="chip">多段</span>
+          <span class="chip">治疗</span>
+          <span class="chip">AOE 后排 ×1</span>
+          <span class="chip">灼烧</span>
+        </div>
+      </div>
+
+      <div class="card ladder">
+        <div class="ladder-row done"><span class="lv">6</span><span class="nm">狂暴<small>狂暴 ×1 · 治疗 ×1</small></span><span class="row-chips"><span class="chip">狂暴</span><span class="chip sweep">扫荡</span></span></div>
+        <div class="ladder-row now"><span class="lv">7</span><span class="nm">纵火<small>援护 ×2 · 多段 ×1 · AOE 后排 ×1</small></span><span class="chip ally">当前</span></div>
+        <div class="ladder-row"><span class="lv">8</span><span class="nm">挫志<small>降攻击 ×1 · 治疗 ×1</small></span><span class="chip">降攻击</span></div>
+        <div class="ladder-row"><span class="lv">9</span><span class="nm">蚀骨<small>降生命 ×1 · 治疗 ×1</small></span><span class="chip">降生命</span></div>
+        <div class="ladder-row wall"><span class="lv">10</span><span class="nm">段一守关<span class="wall-tag">破墙</span><small>狂暴 · AOE · 控制 · 治疗</small></span><span class="chip gold">大奖</span></div>
+      </div>
+
+      <div class="home-cta">
+        <span class="btn cta">挑战第 7 层</span>
+        <div class="row">
+          <span class="btn">调整编队</span>
+          <span class="btn ghost">无尽挑战</span>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <div class="on"><i>首</i>首页</div>
+        <div><i>技</i>技能</div>
+        <div><i>星</i>升星</div>
+        <div><i>我</i>我的</div>
+      </nav>
+    </div></div>
+  </article>
+
+  <!-- ───────── 02 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 02</p>
+      <h3>备战 · 站位与出手顺序</h3>
+      <p class="board-rule">依据 §4.3 站位与承伤、§4.4 出手顺序条、§4.2 同速 roll 点、§2.6 八只宠物。</p>
+      <ul class="notes">
+        <li>顺序条<b>必须显示速度值</b>，不显示站位；阵型区只显示<b>承伤序号</b>（角标 1—5）。两个系统分开，玩家才不会误以为「放前排 = 先出手」。</li>
+        <li>同速单位用虚线框成组 + 「同速」标签，因为同速组的先后是服务端 roll 点决定的、玩家不可控（§4.2）。</li>
+        <li>阵型区上下对照（敌方在上、我方在下），中间一行说明「前排先承伤」，让站位的因果关系一眼可读。</li>
+        <li class="warn"><b>设计问题（非 UI 问题）</b>：本层 5 组里有 4 组同速，顺序条几乎失去确定性。PRD §3.3 要求「敌方速度档落在我方两值之间」，demo 的敌方速度用了整数（2—8）才撞档——数值阶段应改成 1.5 / 4.5 这类半档。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="topbar">
+        <span class="back">‹</span>
+        <span class="title">第 7 层 · 纵火</span>
+        <span class="spacer"></span>
+        <span class="chip warn">AOE 后排 ×1</span>
+      </div>
+
+      <div class="card order">
+        <div class="card-head">
+          <h4>出手顺序</h4>
+          <span class="hint">速度值越小越先手</span>
+        </div>
+        <div class="tokens">
+          <div class="tok"><i>1</i><span>边牧</span></div>
+          <div class="tok"><i>2</i><span>哈士奇</span></div>
+          <div class="tie">
+            <div class="tok"><i>4</i><span>橘猫</span></div>
+            <div class="tok enemy"><i>4</i><span>连击</span></div>
+          </div>
+          <div class="tie">
+            <div class="tok"><i>5</i><span>圣伯纳</span></div>
+            <div class="tok enemy"><i>5</i><span>纵火</span></div>
+          </div>
+          <div class="tie">
+            <div class="tok enemy"><i>6</i><span>援护</span></div>
+            <div class="tok enemy"><i>6</i><span>援护</span></div>
+          </div>
+          <div class="tie">
+            <div class="tok"><i>7</i><span>布偶猫</span></div>
+            <div class="tok enemy"><i>7</i><span>奶妈</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><b>绿</b> = 我方</span>
+          <span><b>红</b> = 敌方</span>
+          <span><b>虚线框</b> = 同速，先后随机</span>
+        </div>
+      </div>
+
+      <div class="card field">
+        <div class="side-label"><span>敌方</span><span class="line"></span><span>前排 2 · 后排 3</span></div>
+        <div class="grid-front">
+          <div class="unit enemy"><span class="slotno">1</span><span class="spd">6</span>
+            <div class="nm">援护卫士 <span class="role tank">肉盾</span></div>
+            <div class="meta">援护 · 保护攻击最高</div>
+          </div>
+          <div class="unit enemy"><span class="slotno">2</span><span class="spd">6</span>
+            <div class="nm">援护卫士 <span class="role tank">肉盾</span></div>
+            <div class="meta">援护 · 保护攻击最高</div>
+          </div>
+        </div>
+        <div class="grid-back">
+          <div class="unit enemy"><span class="slotno">3</span><span class="spd">4</span>
+            <div class="nm">连击打手 <span class="role dps">输出</span></div>
+            <div class="meta">多段 · 普攻打 3 个</div>
+          </div>
+          <div class="unit enemy"><span class="slotno">4</span><span class="spd">5</span>
+            <div class="nm">纵火者 <span class="role dps">输出</span></div>
+            <div class="meta">AOE 后排 · 灼烧 2 层</div>
+          </div>
+          <div class="unit enemy"><span class="slotno">5</span><span class="spd">7</span>
+            <div class="nm">敌方奶妈 <span class="role healer">奶妈</span></div>
+            <div class="meta">治疗 · 单体 160%</div>
+          </div>
+        </div>
+
+        <div class="divider">前排先承伤 · 角标 = 承伤序号</div>
+
+        <div class="side-label"><span>我方</span><span class="line"></span><span>前排 2 · 后排 3</span></div>
+        <div class="grid-front">
+          <div class="unit ally"><span class="slotno">1</span><span class="spd">5</span>
+            <div class="nm">圣伯纳 <span class="role tank">肉盾</span></div>
+            <div class="meta">嘲讽承伤 4/4 · 5★</div>
+          </div>
+          <div class="unit ally"><span class="slotno">2</span><span class="spd">2</span>
+            <div class="nm">哈士奇 <span class="role dps">输出</span></div>
+            <div class="meta">爆发直伤 4/4 · 5★</div>
+          </div>
+        </div>
+        <div class="grid-back">
+          <div class="unit ally sel"><span class="slotno">3</span><span class="spd">1</span>
+            <div class="nm">边牧 <span class="role support">辅助</span></div>
+            <div class="meta">节奏调控 4/4 · 5★</div>
+          </div>
+          <div class="unit ally"><span class="slotno">4</span><span class="spd">4</span>
+            <div class="nm">橘猫 <span class="role dps">输出</span></div>
+            <div class="meta">持续灼烧 4/4 · 5★</div>
+          </div>
+          <div class="unit ally"><span class="slotno">5</span><span class="spd">7</span>
+            <div class="nm">布偶猫 <span class="role healer">奶妈</span></div>
+            <div class="meta">直接治疗 4/4 · 5★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pool">
+        <div class="pet in sel"><i>边牧</i><span>辅助</span></div>
+        <div class="pet in"><i>哈士</i><span>输出</span></div>
+        <div class="pet"><i>狸花</i><span>输出</span></div>
+        <div class="pet in"><i>橘猫</i><span>输出</span></div>
+        <div class="pet in"><i>圣伯</i><span>肉盾</span></div>
+        <div class="pet"><i>斗牛</i><span>肉盾</span></div>
+        <div class="pet in"><i>布偶</i><span>奶妈</span></div>
+        <div class="pet"><i>萨摩</i><span>奶妈</span></div>
+      </div>
+
+      <div class="card build">
+        <div class="info">
+          <b>边牧 · 辅助 · 速度 1</b>
+          <p>节奏调控 4/4 · 5★ · 5 级 · 技能 CD 3</p>
+        </div>
+        <span class="btn primary sm">技能树</span>
+      </div>
+
+      <div class="fight">
+        <span class="btn cta">开战</span>
+        <p class="note">开战 → 演出必播（×1 / ×4）→ 结算</p>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 03 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 03</p>
+      <h3>技能树 · 加点</h3>
+      <p class="board-rule">依据 §3.1 48 节点（12 方向 × 4 节点、线性路径）、§3.6 技能点来源、§3.7 洗点、§3.7.1 推荐加点（v3.28 按宠物倾向）。</p>
+      <ul class="notes">
+        <li>三条方向<b>上下并列</b>而不是切页：玩家要比较「点满一条 vs 换一条」的收益，切页会让比较变成记忆负担。</li>
+        <li>「技能」是底部页签（v0.2 定案），所以页签根页必须先选宠物：顶部 8 只切换条 + 下面的宠物摘要卡，技能树本身不再带返回按钮。</li>
+        <li>节点文案<b>直接写数值</b>（+8% / CD +1），不写「提升伤害」这类模糊词——PRD 要求玩家能自行推演。</li>
+        <li>第 4 个节点是终极节点，用橙色描边标出；节点编号 1→4 显示线性路径，不能跳点。</li>
+        <li>「推荐加点」= 这只宠物的倾向方向（v3.28），按钮上直接写出推荐哪条，避免新手不知道点了什么。</li>
+        <li class="warn">守护援护方向在 demo 冻结（本例是辅助，看不到）；冻结方向应整条置灰 + 斜纹底 + 一句原因，不能只把按钮禁用。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="topbar">
+        <span class="title">技能</span>
+        <span class="spacer"></span>
+        <span class="role support">辅助</span>
+      </div>
+
+      <div class="pool">
+        <div class="pet in sel"><i>边牧</i><span>辅助</span></div>
+        <div class="pet in"><i>哈士</i><span>输出</span></div>
+        <div class="pet in"><i>狸花</i><span>输出</span></div>
+        <div class="pet in"><i>橘猫</i><span>输出</span></div>
+        <div class="pet in"><i>圣伯</i><span>肉盾</span></div>
+        <div class="pet in"><i>斗牛</i><span>肉盾</span></div>
+        <div class="pet in"><i>布偶</i><span>奶妈</span></div>
+        <div class="pet in"><i>萨摩</i><span>奶妈</span></div>
+      </div>
+
+      <div class="card who-card">
+        <div class="face">边牧</div>
+        <div class="lines">
+          <b>边牧 · 远程 · 速度 1</b>
+          <p>专属主动「号令全队」拉条 · 被动「机警」不会被沉默</p>
+        </div>
+      </div>
+
+      <div class="card points">
+        <span class="big">4 / 4</span>
+        <span class="bar"><i style="width:100%"></i></span>
+        <span class="txt">技能点已用完</span>
+      </div>
+
+      <div class="card track on">
+        <div class="track-head">
+          <b>节奏调控</b>
+          <span class="chip ally">推荐方向</span>
+          <span class="spacer"></span>
+          <span class="cnt">4 / 4</span>
+        </div>
+        <div class="nodes">
+          <div class="node lit"><span class="n">1</span><p>拉条期间我方攻击 +8%</p></div>
+          <div class="node lit"><span class="n">2</span><p>拉条期间我方攻击 +8%</p></div>
+          <div class="node lit"><span class="n">3</span><p>拉条期间我方攻击 +8%</p></div>
+          <div class="node lit ult"><span class="n">4 · 终极</span><p>拉条期间我方攻击 +16%</p></div>
+        </div>
+      </div>
+
+      <div class="card track">
+        <div class="track-head">
+          <b>控制干扰</b>
+          <span class="spacer"></span>
+          <span class="cnt">0 / 4</span>
+        </div>
+        <div class="nodes">
+          <div class="node"><span class="n">1</span><p>敌方全体技能 CD +1</p></div>
+          <div class="node"><span class="n">2</span><p>敌方全体技能 CD +1</p></div>
+          <div class="node"><span class="n">3</span><p>敌方全体技能 CD +1</p></div>
+          <div class="node ult"><span class="n">4 · 终极</span><p>敌方全体技能 CD +1</p></div>
+        </div>
+      </div>
+
+      <div class="card track">
+        <div class="track-head">
+          <b>削弱敌方</b>
+          <span class="spacer"></span>
+          <span class="cnt">0 / 4</span>
+        </div>
+        <div class="nodes">
+          <div class="node"><span class="n">1</span><p>敌方全体最大生命 -10%</p></div>
+          <div class="node"><span class="n">2</span><p>敌方全体最大生命 -10%</p></div>
+          <div class="node"><span class="n">3</span><p>敌方全体最大生命 -10%</p></div>
+          <div class="node ult"><span class="n">4 · 终极</span><p>敌方全体最大生命 -15%</p></div>
+        </div>
+      </div>
+
+      <div class="tree-foot">
+        <div class="row">
+          <span class="btn primary">推荐加点 · 节奏调控</span>
+          <span class="btn ghost">洗点（免费）</span>
+        </div>
+        <p class="note">洗点免费、不限次数、保留等级 · 换方向会清空已点节点</p>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 04 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 04</p>
+      <h3>结算 · 普通层胜利</h3>
+      <p class="board-rule">依据 §4.1 v3.31「演出播完后才结算 / 胜利不保留战报 / 不做回放」、§4.6 战报只保留失败。</p>
+      <ul class="notes">
+        <li>整屏只有三个信息：<b>胜利 / 哪一层 / 即将进下一层</b>。没有回合数、剩余血量、击杀顺序、MVP——<b>过程信息已经在演出里播过了</b>（BOARD 08），这里只是不把它存下来。</li>
+        <li>自动进下一层的倒计时做成环形，1.2 秒后直接跳，玩家不需要点确认。</li>
+        <li class="warn">代价要在评审里认下来：演出只播一次、不能重看，所以「这一场到底怎么赢的」事后查不到；失败才有战报可查。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="result">
+        <div class="burst"><p class="sticker-word">胜利</p></div>
+        <p class="stage-line">第 7 层 · 纵火　✓</p>
+        <div class="ring">1.2</div>
+        <p class="quiet">即将进入第 8 层</p>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 05 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 05</p>
+      <h3>结算 · 破墙演出</h3>
+      <p class="board-rule">依据 §4.1 里程碑层强制结算演出（大奖 + 分享卡片 + 宠物庆祝，可跳过）、v3.6 分享卡片、v3.14 分享得 5 徽章且每层仅一次、§7.8 破墙三选一。</p>
+      <ul class="notes">
+        <li>三选一直接给<b>具体数量</b>（碎片 40 / 技能书 6 / 成长值 600），不做随机抽取——与「不做随机」支柱一致。</li>
+        <li>分享卡片是<b>默认展示但可跳过</b>，且奖励写明「每层仅一次」，避免玩家误以为可以刷。</li>
+        <li>「跳过」与「确认领取」同权重摆放：PRD 要求演出可跳过，就不要用小字或二次确认把它藏起来。</li>
+        <li>「宠物庆祝」是 PRD 点名的三件套之一（大奖 + 分享卡片 + 宠物庆祝），这里用<b>5 只出战宠物全员到场</b>承载；立绘到位后换成跳跃 / 撒花动作。</li>
+        <li class="warn">第 42 项未关闭：成长值 / 技能书封顶后三选一会退化成「只能选碎片」。若数值阶段确认退化，这三张卡需要改成「两个选项置灰 + 说明原因」，而不是让玩家选一个没用的。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="wall-burst">
+        <div class="burst-banner">
+          <p class="kicker">WALL BREAK · 第 10 层</p>
+          <p class="big">段一守关 已突破</p>
+        </div>
+
+        <div class="card-head" style="margin:2px 2px 0">
+          <h4>破墙奖励 · 三选一</h4>
+          <span class="hint">不做随机抽取</span>
+        </div>
+        <div class="picks">
+          <div class="pick on">
+            <p class="k">碎片</p>
+            <p class="v">40</p>
+            <p class="d">升星用</p>
+          </div>
+          <div class="pick">
+            <p class="k">技能书</p>
+            <p class="v">6</p>
+            <p class="d">技能等级</p>
+          </div>
+          <div class="pick">
+            <p class="k">成长值</p>
+            <p class="v">600</p>
+            <p class="d">宠物等级</p>
+          </div>
+        </div>
+
+        <div class="share-card">
+          <div class="pic">边牧</div>
+          <div>
+            <b>分享通关卡片</b>
+            <p>第 10 层 · 段一守关 · 这套 Build 打得过吗？<br>分享成功 +5 徽章（每层仅一次）</p>
+          </div>
+        </div>
+
+        <div class="cheer">
+          <div class="faces">
+            <i>圣伯</i><i>哈士</i><i>边牧</i><i>橘猫</i><i>布偶</i>
+          </div>
+          <b>宠物庆祝 · 全员到场</b>
+          <p>段一守关已破，下一段从第 11 层开始。演出可跳过，跳过不影响奖励。</p>
+        </div>
+      </div>
+
+      <div class="burst-foot">
+        <span class="btn ghost">跳过演出</span>
+        <span class="btn cta">确认领取</span>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 06 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 06</p>
+      <h3>结算 · 失败战报</h3>
+      <p class="board-rule">依据 §4.6 战报只保留失败、§5.3 给方向不给答案、§3.4 状态与 CD、§4.3 递减与溢出。</p>
+      <ul class="notes">
+        <li>失败原因摘要<b>只说哪一类问题</b>（治疗拖节奏 / 承伤顺序），不给「换成 X 宠物」这种答案。</li>
+        <li>关键回合用金色底 + ★ 标出（首次治疗 / 首次打断 / 第一次致命伤害 / 击杀回合），玩家先看这三四行就能定位。</li>
+        <li>每行固定三段：<b>回合 · 谁 · 做了什么（含数值）</b>，右侧显示技能 CD 剩余回合——CD 是玩家能自行推演的关键输入。</li>
+        <li>战报默认展示最近若干回合并可展开全部；PRD 只要求保留失败战报，所以这里可以放心给全量信息。</li>
+        <li class="warn">溢出与击杀缺口（伤害打穿护盾 / 治疗溢出）也要单独标出，否则玩家会算不清「为什么没死」。本稿未画出这两种行的样式。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="topbar">
+        <span class="back">‹</span>
+        <span class="title">第 7 层 · 失败战报</span>
+        <span class="spacer"></span>
+        <span class="chip enemy">全灭</span>
+      </div>
+
+      <div class="report">
+        <div class="reason">
+          <b>失败原因（方向性）</b>
+          <ul>
+            <li>敌方治疗拖住了节奏：第 2 回合起每回合回血，你的输出没能在治疗窗口内打出击杀</li>
+            <li>我方前排在第 5 回合先倒下，承伤顺序可能需要调整</li>
+            <li>可以试试让爆发落在治疗之前，或换一只带净化的宠物</li>
+          </ul>
+        </div>
+
+        <div class="keys">
+          <span class="key-chip">R2 首次治疗</span>
+          <span class="key-chip">R5 第一次致命伤害</span>
+          <span class="key-chip">R9 击杀回合</span>
+        </div>
+
+        <div class="card log">
+          <div class="log-row"><span class="r">R1</span><span><span class="who ally">边牧</span> 号令全队 · 拉条</span><span class="cd">CD 2</span></div>
+          <div class="log-row"><span class="r">R1</span><span><span class="who ally">哈士奇</span> 撕咬沙发 → 援护卫士 <span class="num">312</span></span><span class="cd">CD 2</span></div>
+          <div class="log-row"><span class="r">R1</span><span><span class="who enemy">纵火者</span> 点火 → 后排 3 人 各 <span class="num">68</span> · 灼烧 2 层</span><span class="cd">CD 2</span></div>
+          <div class="log-row key"><span class="r">R2</span><span><span class="who enemy">敌方奶妈</span> 包扎 → 援护卫士 <span class="num">+208</span></span><span class="cd">CD 2</span></div>
+          <div class="log-row"><span class="r">R2</span><span><span class="who ally">橘猫</span> 打滚 → 后排 2 人 各 <span class="num">55</span> · 灼烧 2 层</span><span class="cd">CD 2</span></div>
+          <div class="log-row"><span class="r">R3</span><span><span class="who ally">圣伯纳</span> 挺身而出 · 嘲讽 2 回合</span><span class="cd">CD 2</span></div>
+          <div class="log-row"><span class="r">R3</span><span><span class="who enemy">连击打手</span> 乱舞 → 圣伯纳 <span class="num">96</span> / 哈士奇 <span class="num">96</span></span><span class="cd">CD 2</span></div>
+          <div class="log-row key"><span class="r">R5</span><span><span class="who ally">布偶猫</span> 被 乱舞 击倒 · 溢出 <span class="num">41</span></span><span class="cd">—</span></div>
+          <div class="log-row"><span class="r">R5</span><span><span class="who ally">边牧</span> 普攻 → 援护卫士 <span class="num">88</span></span><span class="cd">CD 1</span></div>
+          <div class="log-row"><span class="r">R6</span><span><span class="who enemy">敌方奶妈</span> 包扎 → 纵火者 <span class="num">+208</span></span><span class="cd">CD 2</span></div>
+          <div class="log-row key"><span class="r">R9</span><span><span class="who enemy">纵火者</span> 点火 → 击倒 边牧 · 击杀缺口 <span class="num">63</span></span><span class="cd">CD 2</span></div>
+          <div class="log-more">展开全部 15 回合 ▾</div>
+        </div>
+      </div>
+
+      <div class="report-foot">
+        <span class="btn">调整编队</span>
+        <span class="btn cta">再打一次</span>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 07 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 07</p>
+      <h3>宠物养成 · 升星与觉醒</h3>
+      <p class="board-rule">依据 §2.3 升星与重置、§3.5 觉醒 4 档（5★/10★/15★/20★）、§2.6 被动特性、§3.2 技能等级与 CD。</p>
+      <ul class="notes">
+        <li>觉醒 4 档按<b>解锁顺序纵向排列</b>，每档写清「哪一星解锁 + 效果」，玩家一眼看出下一档要多少星、值不值。</li>
+        <li>形态档位单独一行：形态仍是 P0，但<b>理由在 v3.31 改了</b>——演出恢复后升星的战力变化能在下一场演出里直接看到，形态的价值不再是「唯一可见反馈」，而是「低频高价值时刻的即时反馈」。</li>
+        <li class="warn"><b>美术资源冲突（v3.31 新增）</b>：演出每场必播，8 只 × 形态档的立绘与动作是硬需求；形态是低频。两者争同一批美术资源，<b>优先级需要确认</b>（PRD §9 已记为待确认）。</li>
+        <li>「重置」与「升星」同级摆放但不抢色：重置是全额返还的兜底路径（§2.3 v3.3），不该被藏进二级菜单。</li>
+        <li>顶部 8 只切换条是设计稿假设：宠物页必须能切换宠物，PRD 未规定入口形态（也可以做成列表页 + 详情页两级）。</li>
+        <li class="warn"><b>第 21 项未关闭</b>：形态档位按「颜色档（黄/橙/红/紫）」还是「觉醒次数（4 次）」还没定，本稿按 4 次觉醒画，需要确认后才能定美术规格；第 31 项包体分包同样依赖它。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="topbar">
+        <span class="title">升星</span>
+        <span class="spacer"></span>
+        <span class="pill">碎片 <span class="num">40</span></span>
+      </div>
+
+      <div class="pool">
+        <div class="pet in sel"><i>边牧</i><span>辅助</span></div>
+        <div class="pet in"><i>哈士</i><span>输出</span></div>
+        <div class="pet in"><i>狸花</i><span>输出</span></div>
+        <div class="pet in"><i>橘猫</i><span>输出</span></div>
+        <div class="pet in"><i>圣伯</i><span>肉盾</span></div>
+        <div class="pet in"><i>斗牛</i><span>肉盾</span></div>
+        <div class="pet in"><i>布偶</i><span>奶妈</span></div>
+        <div class="pet in"><i>萨摩</i><span>奶妈</span></div>
+      </div>
+
+      <div class="card pet-hero">
+        <div class="face">边牧</div>
+        <div>
+          <p class="name">边牧</p>
+          <p class="sub">辅助 · 远程 · 速度 1 · 5 级</p>
+          <div class="stars">
+            <div class="star-row"><span class="num">5★</span><span>/ 20★</span><span class="chip ally">已觉醒 1 档</span></div>
+            <div class="bar"><i style="width:25%"></i></div>
+          </div>
+          <div class="form-row">
+            <i class="on">形态 1</i><i class="cur">形态 2</i><i>形态 3</i><i>形态 4</i>
+          </div>
+        </div>
+      </div>
+
+      <div class="card awaken">
+        <div class="card-head"><h4>觉醒 4 档</h4><span class="hint">5★ / 10★ / 15★ / 20★</span></div>
+        <div class="awaken-row on"><span class="lv">5★</span><span><b>真·号令全队</b>　拉条不被后释放者覆盖</span><span class="req">已解锁</span></div>
+        <div class="awaken-row"><span class="lv">10★</span><span><b>极·号令全队</b>　拉条持续 2 回合</span><span class="req">还差 5★</span></div>
+        <div class="awaken-row"><span class="lv">15★</span><span><b>神·号令全队</b>　拉条期间我方攻击 +15%</span><span class="req">还差 10★</span></div>
+        <div class="awaken-row"><span class="lv">20★</span><span><b>超·号令全队</b>　持续 3 回合 + 攻击 +30%</span><span class="req">还差 15★</span></div>
+      </div>
+
+      <div class="card grow">
+        <div class="grow-row"><span class="k">技能等级</span><span class="bar"><i style="width:50%"></i></span><span class="v">5 / 10</span></div>
+        <div class="grow-row"><span class="k">宠物等级</span><span class="bar orange"><i style="width:17%"></i></span><span class="v">5 / 30</span></div>
+        <div class="grow-row"><span class="k">技能书</span><span class="bar orange"><i style="width:30%"></i></span><span class="v">12 / 40</span></div>
+        <p class="demo-note" style="margin-top:2px">被动「机警」：不会被施加沉默（天生就有，与星级无关）</p>
+      </div>
+
+      <div class="pet-foot">
+        <span class="btn">重置（返还全部）</span>
+        <span class="btn primary">升星 · 40 碎片</span>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 08 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 08</p>
+      <h3>战斗演出</h3>
+      <p class="board-rule">PRD <b>v3.31 定案</b>：战斗过程<b>必播、不可跳过</b>，只提供 <b>×1 / ×4 两档加速</b>，每回合 ≤ 2 秒（有技能释放的回合可略长）。<b>仍不做回放</b>——播完即弃，不能重看。</p>
+      <ul class="notes">
+        <li>舞台 = <b>上敌下我</b>，各 5 个立绘位，脚下椭圆投影把单位「踩」在地面上；血条在立绘下、名字在血条下，承伤序号仍是左上角标。</li>
+        <li>伤害数字四色（我方打出白 / 敌方打出红 / 治疗绿 / 护盾蓝），全部墨棕描边 + 倾斜，出手者抬升并加金色描边。</li>
+        <li>技能名用<b>斜切暗色带</b>横幅（暗底金字），横在敌我两排之间，不遮任何单位。</li>
+        <li class="warn"><b>没有跳过按钮</b>——底部只有速度切换。这是「过程是产品的一部分」这条定案的直接体现：想快只能开 ×4，不能不看。</li>
+        <li class="warn"><b>连带代价</b>：回合上限 15 × 每回合 2 秒 = ×1 单场最长 30 秒、×4 最长 7.5 秒；卡关局（打到 15 回合）最贵。PRD 已把它记为 §14 第 61 项，与「日常 3—5 分钟预算」冲突待解。</li>
+        <li class="warn"><b>服务端必须下发逐回合事件流</b>，客户端只播放、不参与结算（PRD §12.1）——本画板的每个数字都来自事件流，不是本地模拟。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="bt-top">
+        <span class="round-pill">回合 3 / 15</span>
+        <span class="hint">演出必播 · 不可跳过</span>
+      </div>
+
+      <div class="stage">
+        <div class="row">
+          <div class="actor enemy"><span class="slotno">1</span><span class="face">援护</span><span class="nm">援护卫士</span><span class="hpbar enemy"><i style="width:82%"></i></span><span class="float">-312</span></div>
+          <div class="actor enemy"><span class="slotno">2</span><span class="face">援护</span><span class="nm">援护卫士</span><span class="hpbar enemy"><i style="width:64%"></i></span><span class="float heal">+208</span></div>
+          <div class="actor enemy"><span class="slotno">3</span><span class="face">连击</span><span class="nm">连击打手</span><span class="hpbar enemy"><i style="width:100%"></i></span></div>
+          <div class="actor enemy"><span class="slotno">4</span><span class="face">纵火</span><span class="nm">纵火者</span><span class="hpbar enemy"><i style="width:91%"></i></span></div>
+          <div class="actor enemy"><span class="slotno">5</span><span class="face">奶妈</span><span class="nm">敌方奶妈</span><span class="hpbar enemy"><i style="width:100%"></i></span></div>
+        </div>
+
+        <div class="skill-banner">哈士奇 ·「撕咬沙发」</div>
+
+        <div class="row">
+          <div class="actor ally"><span class="slotno">1</span><span class="face">圣伯</span><span class="nm">圣伯纳</span><span class="hpbar"><i style="width:58%"></i></span><span class="float hurt">-96</span><span class="float small shield">盾 150</span></div>
+          <div class="actor ally act"><span class="slotno">2</span><span class="face">哈士</span><span class="nm">哈士奇</span><span class="hpbar"><i style="width:88%"></i></span></div>
+          <div class="actor ally"><span class="slotno">3</span><span class="face">边牧</span><span class="nm">边牧</span><span class="hpbar"><i style="width:100%"></i></span></div>
+          <div class="actor ally"><span class="slotno">4</span><span class="face">橘猫</span><span class="nm">橘猫</span><span class="hpbar"><i style="width:94%"></i></span></div>
+          <div class="actor ally"><span class="slotno">5</span><span class="face">布偶</span><span class="nm">布偶猫</span><span class="hpbar"><i style="width:76%"></i></span></div>
+        </div>
+      </div>
+
+      <div class="bt-foot">
+        <span class="speed-label">演出速度</span>
+        <span class="btn sm">×1</span>
+        <span class="btn ghost sm">×4</span>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 09 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 09</p>
+      <h3>日常动作层 · 打工</h3>
+      <p class="board-rule">依据 §11 <b>v3.33</b>（首页日常图标点击 = 弹半屏动作层、不跳转；「我的」取消日常页）、§7.3 离线收益与心情档位、§7.7 徽章条件触发、§8 激励视频点位。</p>
+      <ul class="notes">
+        <li>动作层是 <b>overlay</b>：首页本体（爬塔主界面）不变，层从底部升起盖住下半屏。领完就回到爬塔，<b>日常 4 步不再有页面进出</b>——§1.2 的 80 秒预算因此更稳。</li>
+        <li><b>「领取 ×1」与「看广告 ×2」并列</b>，而不是先领完再问要不要翻倍：静默一键会吃掉唯一变现位（§8），先领后问则玩家已经到手、翻倍变成"要不要多拿"，转化更差。</li>
+        <li>明细行必须把<b>两个徽章条件</b>写出来（满 8 小时 ✓ / 心情达标 ✓）——§7.7 徽章是<b>条件触发</b>不是概率，玩家看得懂才愿意去凑条件。</li>
+        <li>四个动作层<b>共用同一套模板</b>（标题 + 明细区 + 主动作 + 广告位）：<b>每日领取</b> = 8 选 1 自选分解礼盒 + 徽章 + 「看广告 ×2」；<b>委托</b> = 任务列表 + 进度 + 「全部领取」（<b>无广告位</b>）；<b>互动</b> = 喂食 / 清洁 / 玩耍 + 心情值条 + 「+次数」（商店入口）。</li>
+        <li class="warn"><b>未画 / 待定</b>：① <b>每日领取的 8 选 1 选择器</b>未画——8 个宠物格要区分已拥有（分解为碎片）/ 未拥有，且礼盒是<b>自选分解</b>、选错不可逆，需单独一稿；② <b>委托</b>任务列表条目未画（含 v3.15 的「满配自动折算徽章」提示：面板直接显示徽章，不发技能书再转换）；③ <b>互动</b>的「+次数」= 商店入口（§7.2 仅额外互动次数），首次可看广告、之后花货币；④ MVP 阶段「我的」只剩设置 → §14 第 62 项 ⑥。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="home-head">
+        <div class="avatar">我</div>
+        <div class="who">
+          <b>铲屎官 · 阿泽</b>
+          <span>试炼塔 · 第 7 层</span>
+        </div>
+        <span class="spacer" style="flex:1"></span>
+        <span class="pill">徽章 <span class="num">128</span></span>
+      </div>
+
+      <div class="daily">
+        <div class="daily-icons">
+          <span class="d-ico dot"><i>领</i><b>每日领取</b></span>
+          <span class="d-ico dot"><i>委</i><b>委托</b></span>
+          <span class="d-ico on"><i>工</i><b>打工</b></span>
+          <span class="d-ico"><i>互</i><b>互动</b></span>
+        </div>
+        <div class="mood">
+          <span>心情</span>
+          <div class="bar orange"><i style="width:58%"></i></div>
+          <b>平常</b>
+        </div>
+      </div>
+
+      <div class="stage-hero">
+        <p class="kicker">TRIAL TOWER · 段一</p>
+        <p class="big">第 7 层<small>纵火</small></p>
+        <p class="sub">敌方 5 只 · 含 AOE 后排 ×1 · 治疗 ×1</p>
+        <div class="bar"><i style="width:70%"></i></div>
+        <div class="tags">
+          <span class="chip">多段</span>
+          <span class="chip">治疗</span>
+          <span class="chip">AOE 后排 ×1</span>
+          <span class="chip">灼烧</span>
+        </div>
+      </div>
+
+      <div class="card ladder">
+        <div class="ladder-row done"><span class="lv">6</span><span class="nm">狂暴<small>狂暴 ×1 · 治疗 ×1</small></span><span class="row-chips"><span class="chip">狂暴</span><span class="chip sweep">扫荡</span></span></div>
+        <div class="ladder-row now"><span class="lv">7</span><span class="nm">纵火<small>援护 ×2 · 多段 ×1 · AOE 后排 ×1</small></span><span class="chip ally">当前</span></div>
+        <div class="ladder-row"><span class="lv">8</span><span class="nm">挫志<small>降攻击 ×1 · 治疗 ×1</small></span><span class="chip">降攻击</span></div>
+        <div class="ladder-row"><span class="lv">9</span><span class="nm">蚀骨<small>降生命 ×1 · 治疗 ×1</small></span><span class="chip">降生命</span></div>
+        <div class="ladder-row wall"><span class="lv">10</span><span class="nm">段一守关<span class="wall-tag">破墙</span><small>狂暴 · AOE · 控制 · 治疗</small></span><span class="chip gold">大奖</span></div>
+      </div>
+
+      <div class="sheet-mask"></div>
+
+      <div class="sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head">
+          <h4>打工 · 离线收益</h4>
+          <span class="x">×</span>
+        </div>
+        <div class="sheet-lines">
+          <div class="sheet-line">离线时长<small>已满 8 小时上限</small><b>8 小时 00 分</b></div>
+          <div class="sheet-line">心情档位<small>昨日互动 2 次</small><b class="ok">平常 ×1.1</b></div>
+          <div class="sheet-line">成长值<small>33 / 小时</small><b>+264</b></div>
+          <div class="sheet-line">徽章<small>满 8 小时 ✓ · 心情达标 ✓</small><b>+2</b></div>
+        </div>
+        <div class="sheet-foot">
+          <span class="btn">领取 ×1</span>
+          <span class="btn primary">看广告 ×2</span>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+  <!-- ───────── 10 ───────── -->
+  <article class="board">
+    <div class="board-side">
+      <p class="board-no">BOARD 10</p>
+      <h3>每日领取 · 8 选 1 礼盒</h3>
+      <p class="board-rule">依据 §7.5 每日领取、§2.1 宠物自选礼盒、§8.1 双倍每日领取、§11 <b>v3.34</b>（×2 = 两次独立选择、全收集后收起为单按钮）。</p>
+      <ul class="notes">
+        <li>8 选 1 里<b>只有「获得新宠物」是真决策</b>——已拥有的 5 个选项结果完全等价（碎片是通用资源）。所以未拥有用<b>橙金</b>强调、已拥有用绿（与 BOARD 07 的 <code>.pet.in</code> 同一语义），结果行直接写「+10 碎片」，不让玩家自己推算。</li>
+        <li><b>×2 = 两次独立选择</b>（v3.34）：层顶显示「礼盒 1 / 2」，确认后回到选择器选第 2 个。<b>不是</b>选一次、第二个自动分解——那样一天最多拿 1 只新宠物。徽章 +2 与礼盒同倍，层顶一次性显示、结算时一起给。</li>
+        <li>提示行写明「确认后还需选第 2 个礼盒」，避免玩家以为选完就结束。</li>
+        <li>格子里带<b>职能标签</b>（输出 / 肉盾 / 奶妈 / 辅助）：新手期的 4 个礼盒是<b>职能限定</b>的（§1.4），同一个选择器要能按职能过滤，标签是共用信息。</li>
+        <li class="warn"><b>全收集后收起为单按钮</b>（v3.34）：8 只全收集后选哪个都一样（§7.5 v3.4 已知局限），选择器收起为「领取 10 碎片」+ 一行「8 只已全收集，礼盒固定分解为碎片」——<b>不保留 8 格让玩家假装选择</b>（v3.4 已写明「自选不应作为卖点」）。新宠物上线后自动恢复 8 格。<b>本稿未画这个收起态</b>。</li>
+        <li class="warn"><b>连带的新缺口</b>：① <b>§7.8 碎片线 180 天只按免费 10/天 单列</b>（成长值线有免费 / 看广告两列），×2 后看广告 = 20 碎片/天、8 只 4 天全收集 → <b>§14 第 63 项</b>；② <b>§2.1「礼盒按职能分 4 类」已随 v3.13 过期</b>（每日是通用 8 选 1），v3.34 已改；③ <b>新手期职能限定礼盒的过滤态未画</b>——辅助只有 1 只（§2.1），此时是「无选择」的单格确认。</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="home-head">
+        <div class="avatar">我</div>
+        <div class="who">
+          <b>铲屎官 · 阿泽</b>
+          <span>试炼塔 · 第 7 层</span>
+        </div>
+        <span class="spacer" style="flex:1"></span>
+        <span class="pill">徽章 <span class="num">128</span></span>
+      </div>
+
+      <div class="daily">
+        <div class="daily-icons">
+          <span class="d-ico on"><i>领</i><b>每日领取</b></span>
+          <span class="d-ico dot"><i>委</i><b>委托</b></span>
+          <span class="d-ico"><i>工</i><b>打工</b></span>
+          <span class="d-ico"><i>互</i><b>互动</b></span>
+        </div>
+        <div class="mood">
+          <span>心情</span>
+          <div class="bar orange"><i style="width:58%"></i></div>
+          <b>平常</b>
+        </div>
+      </div>
+
+      <div class="stage-hero">
+        <p class="kicker">TRIAL TOWER · 段一</p>
+        <p class="big">第 7 层<small>纵火</small></p>
+        <p class="sub">敌方 5 只 · 含 AOE 后排 ×1 · 治疗 ×1</p>
+        <div class="bar"><i style="width:70%"></i></div>
+        <div class="tags">
+          <span class="chip">多段</span>
+          <span class="chip">治疗</span>
+          <span class="chip">AOE 后排 ×1</span>
+          <span class="chip">灼烧</span>
+        </div>
+      </div>
+
+      <div class="sheet-mask"></div>
+
+      <div class="sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head">
+          <h4>每日领取 · 自选礼盒</h4>
+          <span class="x">×</span>
+        </div>
+        <div class="pick-info">
+          <span>礼盒 1 / 2</span>
+          <span class="spacer"></span>
+          <span>徽章 +2</span>
+        </div>
+        <div class="pick-grid">
+          <div class="pick own"><span class="pick-face">哈士<span class="role dps">输出</span></span><span class="pick-nm">哈士奇</span><span class="pick-res">+10 碎片</span></div>
+          <div class="pick new sel"><span class="pick-face">狸花<span class="role dps">输出</span></span><span class="pick-nm">狸花猫</span><span class="pick-res">新宠物</span></div>
+          <div class="pick own"><span class="pick-face">橘猫<span class="role dps">输出</span></span><span class="pick-nm">橘猫</span><span class="pick-res">+10 碎片</span></div>
+          <div class="pick own"><span class="pick-face">圣伯<span class="role tank">肉盾</span></span><span class="pick-nm">圣伯纳</span><span class="pick-res">+10 碎片</span></div>
+          <div class="pick new"><span class="pick-face">斗牛<span class="role tank">肉盾</span></span><span class="pick-nm">斗牛犬</span><span class="pick-res">新宠物</span></div>
+          <div class="pick own"><span class="pick-face">布偶<span class="role healer">奶妈</span></span><span class="pick-nm">布偶猫</span><span class="pick-res">+10 碎片</span></div>
+          <div class="pick new"><span class="pick-face">萨摩<span class="role healer">奶妈</span></span><span class="pick-nm">萨摩耶</span><span class="pick-res">新宠物</span></div>
+          <div class="pick own"><span class="pick-face">边牧<span class="role support">辅助</span></span><span class="pick-nm">边牧</span><span class="pick-res">+10 碎片</span></div>
+        </div>
+        <div class="pick-hint">选已拥有的宠物 → 分解为 10 碎片；确认后还需选第 2 个礼盒</div>
+        <div class="sheet-foot one">
+          <span class="btn primary">确认选择</span>
+        </div>
+      </div>
+    </div></div>
+  </article>
+
+</section>
+
+</body>
+</html>

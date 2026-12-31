@@ -1,0 +1,8 @@
+# 本仓库只收录「宠物爬塔」相关内容；工作区里的其它项目与本机环境一律不入库。
+/*
+!/.gitignore
+!/pet-tower/
+!/design/
+!/pet_tower_assets/
+!/demo/
+!/宠物爬塔_游戏产品需求文档_v0.1.md

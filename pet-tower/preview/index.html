@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>宠物爬塔 · 预览</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        background: #2b1a12;
+        font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+        color: #fff8e6;
+      }
+      canvas {
+        width: 375px;
+        height: 812px;
+        border-radius: 38px;
+        box-shadow: 0 8px 0 #170d08;
+        cursor: pointer;
+        touch-action: none;
+      }
+      aside {
+        max-width: 280px;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      code {
+        background: rgba(255, 248, 230, 0.12);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <aside>
+      <p><b>预览（canvas2d 后端）</b></p>
+      <p>屏幕代码与小游戏正式包完全相同，只有绘制后端不同。</p>
+      <p>点击画面即可交互；控制台里可用 <code>petTower.app.tap('home:debug')</code> 直接触发热区。</p>
+    </aside>
+    <script src="./dist/preview.js"></script>
+  </body>
+</html>

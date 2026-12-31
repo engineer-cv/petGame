@@ -1,0 +1,791 @@
+:root {
+  --ally: #1f9d6b;
+  --ally-soft: #e7f6ef;
+  --enemy: #d24b46;
+  --enemy-soft: #fbeceb;
+  --key: #f0b429;
+  --key-soft: #fff6de;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --ink: #1c2430;
+  --muted: #6b7684;
+  --line: #e2e5ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.6 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+}
+
+#app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+label {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+select {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.stage-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stage-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #f7f8fa;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+/* 编队 / 站位 / 加点 */
+.team-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .team-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.pet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fcfcfd;
+}
+
+.pet:hover {
+  border-color: var(--ink);
+}
+
+.pet.in-team {
+  background: var(--ally-soft);
+  border-color: var(--ally);
+}
+
+.pet-name {
+  font-weight: 600;
+}
+
+.pet-meta,
+.pet-where {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.row-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0 4px;
+}
+
+.formation .row {
+  display: flex;
+  gap: 8px;
+}
+
+.slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcfcfd;
+}
+
+.slot.selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px rgba(28, 36, 48, 0.12);
+}
+
+button.slot-select {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+}
+
+.slot-pos {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.slot-name {
+  font-weight: 600;
+}
+
+.slot-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button.mini {
+  margin: 0 10px 8px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.build {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.dirs,
+.nodes,
+.build-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+button.dir.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+button.node {
+  text-align: left;
+  padding: 6px 10px;
+}
+
+button.node.lit {
+  background: var(--ally-soft);
+  border-color: var(--ally);
+}
+
+.node-no {
+  display: inline-block;
+  min-width: 16px;
+  margin-right: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 出手顺序条 */
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.step {
+  flex: 1 1 96px;
+  min-width: 96px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: #fcfcfd;
+}
+
+.step.ally {
+  border-left-color: var(--ally);
+}
+
+.step.enemy {
+  border-left-color: var(--enemy);
+}
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.step-no {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.step-name {
+  font-weight: 600;
+}
+
+.step-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.step-act {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.step-act.cast {
+  color: var(--ally);
+}
+
+.step.act-skipped {
+  opacity: 0.55;
+}
+
+/* 阵容概览 */
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.unit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+}
+
+.unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.unit.ally {
+  background: var(--ally-soft);
+}
+
+.unit.enemy {
+  background: var(--enemy-soft);
+}
+
+.unit-name {
+  font-weight: 600;
+  min-width: 64px;
+}
+
+.unit-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 开战与结果 */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  font: inherit;
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.result {
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+
+.result.win {
+  background: var(--ally-soft);
+  border-color: var(--ally);
+}
+
+.result.lose {
+  background: var(--enemy-soft);
+  border-color: var(--enemy);
+}
+
+.result-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.reason {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.entry {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.entry.key {
+  background: var(--key-soft);
+  border-left: 3px solid var(--key);
+}
+
+.round-head {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ── 战斗演出（§4.1） ── */
+.battle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.battle-head h2 {
+  margin: 0;
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speed button {
+  padding: 4px 12px;
+}
+
+.speed button.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.banner {
+  min-height: 26px;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--muted);
+  background: #f7f8fa;
+}
+
+.banner.cast {
+  color: #fff;
+  background: var(--ink);
+}
+
+.orderbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ob-round {
+  align-self: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--key-soft);
+  border: 1px solid var(--key);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ob {
+  flex: 0 1 auto;
+  min-width: 84px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: #fcfcfd;
+  font-size: 12px;
+}
+
+.ob.ally {
+  border-left-color: var(--ally);
+}
+
+.ob.enemy {
+  border-left-color: var(--enemy);
+}
+
+.ob.now {
+  background: var(--key-soft);
+  border-color: var(--key);
+  box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.25);
+}
+
+.ob.done {
+  opacity: 0.55;
+}
+
+.ob-state {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ob.now .ob-state {
+  color: #8a6100;
+  font-weight: 600;
+}
+
+.ob.gone,
+.ob.skipped {
+  opacity: 0.5;
+}
+
+.ob-no {
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.ob-nm {
+  font-weight: 600;
+}
+
+.ob-meta,
+.ob-act {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ob-act.cast {
+  color: var(--ally);
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .field {
+    grid-template-columns: 1fr;
+  }
+}
+
+.side {
+  display: grid;
+  gap: 6px;
+}
+
+.bu {
+  position: relative;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.bu.ally {
+  background: var(--ally-soft);
+}
+
+.bu.enemy {
+  background: var(--enemy-soft);
+}
+
+.bu.acting {
+  border-color: var(--key);
+  box-shadow: 0 0 0 2px rgba(240, 180, 41, 0.35);
+}
+
+.bu.dead {
+  opacity: 0.38;
+  filter: grayscale(0.8);
+}
+
+.bu-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bu-name {
+  font-weight: 600;
+}
+
+.bu-cd {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bu-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bu-bar {
+  position: relative;
+  display: flex;
+  height: 8px;
+  margin: 4px 0 2px;
+  border-radius: 999px;
+  background: #e9ecf0;
+  overflow: hidden;
+}
+
+.bu-bar .hp {
+  background: var(--ally);
+  transition: width 160ms linear;
+}
+
+.bu.enemy .bu-bar .hp {
+  background: var(--enemy);
+}
+
+.bu-bar .sh {
+  background: #3b82c4;
+  transition: width 160ms linear;
+}
+
+.bu-hp {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bu-st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+.st {
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.st.silence,
+.st.atk_down,
+.st.hp_down,
+.st.burn {
+  border-color: var(--enemy);
+  color: var(--enemy);
+}
+
+.st.taunt,
+.st.guard {
+  border-color: var(--ally);
+  color: var(--ally);
+}
+
+.bu-floats {
+  position: absolute;
+  right: 8px;
+  top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.float {
+  font-weight: 700;
+  font-size: 15px;
+  text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
+  animation: floatUp 700ms ease-out forwards;
+}
+
+.float.dmg-ally {
+  color: #1c2430;
+}
+
+.float.dmg-enemy {
+  color: var(--enemy);
+}
+
+.float.heal {
+  color: var(--ally);
+}
+
+.float.shd {
+  color: #2f6fa8;
+}
+
+.float.txt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.battle-foot {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.battle-foot .ok {
+  color: var(--ally);
+}
+
+.battle-foot .err,
+.err {
+  color: var(--enemy);
+}
+
+.chip.warn {
+  border-color: var(--key);
+  background: var(--key-soft);
+  color: #8a6100;
+}
+
+/* ── 调试面板 ── */
+.debug h3 {
+  margin-top: 12px;
+}
+
+.dbg-row,
+.dbg-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.dbg-node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.debug input[type='number'] {
+  width: 72px;
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.debug label {
+  font-size: 12px;
+}

@@ -1,0 +1,10 @@
+# Cocos Creator 生成物（profiles/v2 是命令行构建必需的骨架配置，随仓库提交）
+library/
+local/
+temp/
+build/
+native/
+
+# 依赖与预览产物
+node_modules/
+preview/dist/

@@ -1,0 +1,19 @@
+{
+  "name": "pet-tower",
+  "version": "1.0.0",
+  "description": "宠物爬塔 demo（微信小游戏 / 抖音小游戏，Cocos Creator 3.8.8）",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "scripts": {
+    "check:core": "node tools/verify-core.mjs",
+    "check:app": "node tools/verify-app.mjs",
+    "check:types": "tsc -p tools/typecheck/tsconfig.json",
+    "preview": "node tools/build-preview.mjs && node tools/serve-preview.mjs 5174"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "uuid": "37ee02d7-7adb-41e4-a054-cf7b18d31b9c"
+}
